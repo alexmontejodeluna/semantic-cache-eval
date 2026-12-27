@@ -4,17 +4,20 @@ import pytest
 from answercache.checks import FEATURES, Learned, differences, features, kind, names, near, numbers, overlap
 
 
-@pytest.mark.parametrize("asked, stored, found", [
-    ("¿Cuánto cuesta enviar 2 kg a Canarias?", "¿Cuánto cuesta enviar 5 kg a Canarias?", ["numbers"]),
-    ("¿Cuánto cuesta enviar 2 kg a Canarias?", "¿Cuánto cuesta enviar 2 kg a Baleares?", ["names"]),
-    ("¿Dónde empieza el delta?", "¿Cuándo empieza el delta?", ["question"]),
-    ("¿Qué productos se pueden devolver?", "¿Qué productos no se pueden devolver?", ["negation"]),
-    ("Where can I use my card?", "When can I use my card?", ["question"]),
-    ("I don't recognise this payment", "I recognise this payment", ["negation"]),
-    ("¿Quién ganó la Super Bowl 50?", "quine gano la super bwol 50", []),
-    ("¿En qué año se fundó Varsovia?", "¿Cuándo se fundó Varsovia?", []),
-    ("¿Cuántos goles marcó en tres partidos?", "¿Cuántos goles marcó en 3 partidos?", []),
-])
+@pytest.mark.parametrize(
+    "asked, stored, found",
+    [
+        ("¿Cuánto cuesta enviar 2 kg a Canarias?", "¿Cuánto cuesta enviar 5 kg a Canarias?", ["numbers"]),
+        ("¿Cuánto cuesta enviar 2 kg a Canarias?", "¿Cuánto cuesta enviar 2 kg a Baleares?", ["names"]),
+        ("¿Dónde empieza el delta?", "¿Cuándo empieza el delta?", ["question"]),
+        ("¿Qué productos se pueden devolver?", "¿Qué productos no se pueden devolver?", ["negation"]),
+        ("Where can I use my card?", "When can I use my card?", ["question"]),
+        ("I don't recognise this payment", "I recognise this payment", ["negation"]),
+        ("¿Quién ganó la Super Bowl 50?", "quine gano la super bwol 50", []),
+        ("¿En qué año se fundó Varsovia?", "¿Cuándo se fundó Varsovia?", []),
+        ("¿Cuántos goles marcó en tres partidos?", "¿Cuántos goles marcó en 3 partidos?", []),
+    ],
+)
 def test_what_one_question_has_and_the_other_does_not(asked, stored, found):
     assert differences(asked, stored) == found
     assert differences(stored, asked) == found
@@ -26,8 +29,10 @@ def test_numbers_and_names():
     assert names("When did I get the new PIN?") == {"pin"}
 
 
-@pytest.mark.parametrize("a, b, same", [("varsovia", "vasrovia", True), ("varsovia", "varsova", True), ("2015", "2016", True), ("paz", "pan", False),
-                                        ("canarias", "baleares", False)])
+@pytest.mark.parametrize(
+    "a, b, same",
+    [("varsovia", "vasrovia", True), ("varsovia", "varsova", True), ("2015", "2016", True), ("paz", "pan", False), ("canarias", "baleares", False)],
+)
 def test_a_slip_does_not_make_another_word(a, b, same):
     assert near(a, b) is same
 

@@ -79,7 +79,7 @@ def hurried(question: str) -> str:
     for i in rng.sample(long, min(2, len(long))):
         at = rng.randrange(1, len(text[i]) - 2)
         w = text[i]
-        text[i] = w[:at] + w[at + 1] + w[at] + w[at + 2:]
+        text[i] = w[:at] + w[at + 1] + w[at] + w[at + 2 :]
     return " ".join(text)
 
 
@@ -114,7 +114,7 @@ def bank(stored: int = 8, incoming: int = 1500) -> tuple[list[Message], list[Mes
     for t, texts in sorted(by_intent.items()):
         texts = rng.sample(sorted(set(texts)), len(set(texts)))
         cache += [Message(x, t, "cache", half[t]) for x in texts[:stored]]
-        design += [Message(x, t, "design", half[t]) for x in texts[stored:stored + 8]]
+        design += [Message(x, t, "design", half[t]) for x in texts[stored : stored + 8]]
     known = {m.text for m in cache}
     arrive = [Message(x, t, "test", half[t]) for x, t in sorted({(" ".join(r["text"].split()), r["label"]) for r in test}) if x not in known]
     return cache, design + rng.sample(arrive, incoming)

@@ -13,9 +13,11 @@ from .assets import ROOT
 from .llm import Model
 
 TRANSLATE = "Traduce al español de España la pregunta. Responde solo con la pregunta traducida."
-REWORD = ("Otra persona quiere saber exactamente lo mismo que esta pregunta. Escribe su mensaje en un chat: con otras palabras y otro orden, "
-          "corto y natural. Conserva nombres, cifras, fechas y lo que se pregunta (quién, cuándo, cuánto, dónde). No respondas a la pregunta. "
-          "Escribe solo el mensaje.")
+REWORD = (
+    "Otra persona quiere saber exactamente lo mismo que esta pregunta. Escribe su mensaje en un chat: con otras palabras y otro orden, "
+    "corto y natural. Conserva nombres, cifras, fechas y lo que se pregunta (quién, cuándo, cuánto, dónde). No respondas a la pregunta. "
+    "Escribe solo el mensaje."
+)
 OUT = ROOT / "data" / "rewordings.jsonl"
 
 
@@ -25,7 +27,12 @@ def main(argv=None) -> None:
 
     def one(q: data.Question) -> dict:
         texts = [model.ask(TRANSLATE, q.english, 80)["answer"], model.ask(REWORD, q.text, 80)["answer"]]
-        return {"id": q.id, "part": q.part, "text": q.text, **{k: " ".join(t.split()).strip('"«»') for k, t in zip(("translated", "reworded"), texts, strict=True)}}
+        return {
+            "id": q.id,
+            "part": q.part,
+            "text": q.text,
+            **{k: " ".join(t.split()).strip('"«»') for k, t in zip(("translated", "reworded"), texts, strict=True)},
+        }
 
     rows = []
     for i, q in enumerate(sorted(questions, key=lambda q: q.part != "test"), 1):

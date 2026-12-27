@@ -59,10 +59,17 @@ def test_another_prompt_or_permission_does_not_share(world):
     assert ask(client, "¿Qué horario hay?", max_tokens=5)[1] == "miss"
 
 
-@pytest.mark.parametrize("body", [
-    {"messages": [{"role": "user", "content": "a"}, {"role": "assistant", "content": "b"}, {"role": "user", "content": "¿Y a Baleares?"}]},
-    {"messages": [{"role": "user", "content": "a"}], "tools": [{}]}, {"messages": [{"role": "user", "content": "a"}], "stream": True},
-    {"messages": [{"role": "user", "content": "a"}], "temperature": 0.9}, {"messages": [{"role": "user", "content": [{"type": "image_url"}]}]}, {}])
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"messages": [{"role": "user", "content": "a"}, {"role": "assistant", "content": "b"}, {"role": "user", "content": "¿Y a Baleares?"}]},
+        {"messages": [{"role": "user", "content": "a"}], "tools": [{}]},
+        {"messages": [{"role": "user", "content": "a"}], "stream": True},
+        {"messages": [{"role": "user", "content": "a"}], "temperature": 0.9},
+        {"messages": [{"role": "user", "content": [{"type": "image_url"}]}]},
+        {},
+    ],
+)
 def test_what_depends_on_more_than_the_question_is_not_cached(body):
     assert cacheable(body) == ""
 

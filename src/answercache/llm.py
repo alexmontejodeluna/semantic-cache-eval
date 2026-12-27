@@ -25,8 +25,15 @@ class Model:
 
     def ask(self, system: str, user: str, max_tokens: int = 120, choices: tuple[str, ...] = ()) -> dict:
         """The answer, the log-probability of its tokens and, with `choices`, the probability of each one as the first word."""
-        body = {"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], "temperature": 0, "top_k": 1,
-                "max_tokens": max_tokens, "logprobs": True, "cache_prompt": True, "chat_template_kwargs": {"enable_thinking": False}}
+        body = {
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "temperature": 0,
+            "top_k": 1,
+            "max_tokens": max_tokens,
+            "logprobs": True,
+            "cache_prompt": True,
+            "chat_template_kwargs": {"enable_thinking": False},
+        }
         if choices:
             body.update(top_logprobs=12, max_tokens=1)
         key = hashlib.sha256(json.dumps([self.name, body], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
@@ -39,8 +46,12 @@ class Model:
         out = self._post("/v1/chat/completions", body)
         choice = out["choices"][0]
         tokens = choice["logprobs"]["content"]
-        row = {"key": key, "answer": (choice["message"]["content"] or "").strip(), "logprobs": [round(t["logprob"], 4) for t in tokens],
-               "seconds": round(time.perf_counter() - start, 3)}
+        row = {
+            "key": key,
+            "answer": (choice["message"]["content"] or "").strip(),
+            "logprobs": [round(t["logprob"], 4) for t in tokens],
+            "seconds": round(time.perf_counter() - start, 3),
+        }
         if choices:
             top: dict[str, float] = {}
             for t in tokens[0]["top_logprobs"]:

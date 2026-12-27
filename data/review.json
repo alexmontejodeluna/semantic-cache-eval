@@ -1,0 +1,311 @@
+{
+ "what": "Rewordings that ask for something else, found by reading every one of them before measuring. They are not used.",
+ "read": {
+  "test": {
+   "translated": 370,
+   "reworded": 370
+  },
+  "design": {
+   "translated": 184,
+   "reworded": 184
+  }
+ },
+ "taken out": {
+  "test": {
+   "translated": 17,
+   "reworded": 58
+  },
+  "design": {
+   "translated": 4,
+   "reworded": 19
+  }
+ },
+ "changed the meaning": {
+  "56d9992fdc89441400fdb59f": [
+   "reworded"
+  ],
+  "56beb4343aeaaa14008c925c": [
+   "translated",
+   "reworded"
+  ],
+  "56d99f99dc89441400fdb62c": [
+   "reworded"
+  ],
+  "5733a32bd058e614000b5f35": [
+   "translated"
+  ],
+  "57338007d058e614000b5bda": [
+   "reworded"
+  ],
+  "57338007d058e614000b5bdd": [
+   "reworded"
+  ],
+  "5733834ed058e614000b5c2a": [
+   "translated"
+  ],
+  "56dde1d966d3e219004dad8d": [
+   "reworded"
+  ],
+  "56e1254ae3433e1400422c68": [
+   "reworded"
+  ],
+  "56e7586d37bdd419002c3eb7": [
+   "reworded"
+  ],
+  "56e7586d37bdd419002c3eb4": [
+   "reworded"
+  ],
+  "56e7796637bdd419002c4000": [
+   "translated",
+   "reworded"
+  ],
+  "570966e0200fba1400367f50": [
+   "reworded"
+  ],
+  "570966e0200fba1400367f52": [
+   "reworded"
+  ],
+  "57107d73b654c5140001f920": [
+   "reworded"
+  ],
+  "57107d73b654c5140001f91f": [
+   "reworded"
+  ],
+  "57111380a58dae1900cd6bda": [
+   "reworded"
+  ],
+  "57114667a58dae1900cd6d83": [
+   "reworded"
+  ],
+  "571c8539dd7acb1400e4c0e6": [
+   "reworded"
+  ],
+  "571cd3b55efbb31900334e05": [
+   "reworded"
+  ],
+  "571cd3b55efbb31900334e04": [
+   "reworded"
+  ],
+  "57264d9edd62a815002e80ff": [
+   "reworded"
+  ],
+  "57264d9edd62a815002e8100": [
+   "reworded"
+  ],
+  "572659535951b619008f7041": [
+   "reworded"
+  ],
+  "572663a9f1498d1400e8ddf4": [
+   "reworded"
+  ],
+  "572663a9f1498d1400e8ddf5": [
+   "reworded"
+  ],
+  "572683f95951b619008f7529": [
+   "reworded"
+  ],
+  "572683f95951b619008f7527": [
+   "reworded"
+  ],
+  "57269698dd62a815002e8a6f": [
+   "reworded"
+  ],
+  "572a04d51d046914007796d0": [
+   "reworded"
+  ],
+  "572a0e4b6aef051400155214": [
+   "reworded"
+  ],
+  "5728d63c4b864d1900164f1c": [
+   "reworded"
+  ],
+  "5728eb1a3acd2414000e01c7": [
+   "reworded"
+  ],
+  "5728eef92ca10214002daab3": [
+   "reworded"
+  ],
+  "57273f27dd62a815002e9a0b": [
+   "reworded"
+  ],
+  "57273f27dd62a815002e9a0c": [
+   "translated"
+  ],
+  "57274e0d708984140094dbe7": [
+   "reworded"
+  ],
+  "57274e0d708984140094dbe5": [
+   "reworded"
+  ],
+  "57274beff1498d1400e8f5e6": [
+   "reworded"
+  ],
+  "57274beff1498d1400e8f5e4": [
+   "reworded"
+  ],
+  "5727aec03acd2414000de993": [
+   "reworded"
+  ],
+  "5727de862ca10214002d9861": [
+   "reworded"
+  ],
+  "572a1046af94a219006aa790": [
+   "reworded"
+  ],
+  "572a1046af94a219006aa791": [
+   "translated"
+  ],
+  "572a11663f37b31900478696": [
+   "translated"
+  ],
+  "572a13841d0469140077973b": [
+   "translated"
+  ],
+  "5727f3193acd2414000df0a8": [
+   "reworded"
+  ],
+  "57280f0d3acd2414000df35e": [
+   "translated"
+  ],
+  "57284d484b864d1900164903": [
+   "reworded"
+  ],
+  "57284d484b864d1900164902": [
+   "reworded"
+  ],
+  "572855973acd2414000df928": [
+   "reworded"
+  ],
+  "57287d4a2ca10214002da3e8": [
+   "reworded"
+  ],
+  "5728848cff5b5019007da29b": [
+   "translated"
+  ],
+  "5728848cff5b5019007da29a": [
+   "translated"
+  ],
+  "57293e221d046914007791d6": [
+   "reworded"
+  ],
+  "57296f293f37b319004783a4": [
+   "reworded"
+  ],
+  "572991943f37b319004784a3": [
+   "reworded"
+  ],
+  "572991943f37b319004784a1": [
+   "reworded"
+  ],
+  "572991943f37b319004784a4": [
+   "reworded"
+  ],
+  "57299a6f6aef051400155016": [
+   "translated"
+  ],
+  "572fc6f204bcaa1900d76cf7": [
+   "translated",
+   "reworded"
+  ],
+  "572fc6f204bcaa1900d76cf8": [
+   "translated"
+  ],
+  "572fc8a904bcaa1900d76d1f": [
+   "reworded"
+  ],
+  "572fdb17b2c2fd1400568521": [
+   "translated"
+  ],
+  "572fdb17b2c2fd1400568520": [
+   "reworded"
+  ],
+  "572ffe6fb2c2fd14005686f2": [
+   "translated"
+  ],
+  "572ffee1947a6a140053cf17": [
+   "reworded"
+  ],
+  "57308f6b8ab72b1400f9c580": [
+   "translated",
+   "reworded"
+  ],
+  "57309ef18ab72b1400f9c603": [
+   "reworded"
+  ],
+  "57309ef18ab72b1400f9c600": [
+   "reworded"
+  ],
+  "57378c9b1c456719005744a8": [
+   "reworded"
+  ],
+  "56e16182e3433e1400422e28": [
+   "reworded"
+  ],
+  "56f8094aa6d7ea1400e17393": [
+   "reworded"
+  ],
+  "56f86e91aef237190062606b": [
+   "translated"
+  ],
+  "5725c604271a42140099d189": [
+   "reworded"
+  ],
+  "572651f9f1498d1400e8dbf0": [
+   "reworded"
+  ],
+  "5729feaf6aef05140015518c": [
+   "reworded"
+  ],
+  "5725c337271a42140099d167": [
+   "translated"
+  ],
+  "5725c91e38643c19005accec": [
+   "reworded"
+  ],
+  "572648e8dd62a815002e8078": [
+   "reworded"
+  ],
+  "57263ea0271a42140099d7c6": [
+   "reworded"
+  ],
+  "5726bf325951b619008f7cfe": [
+   "translated"
+  ],
+  "5726e37ef1498d1400e8eeda": [
+   "reworded"
+  ],
+  "57273f9d708984140094db51": [
+   "reworded"
+  ],
+  "5726a8d4dd62a815002e8c37": [
+   "reworded"
+  ],
+  "5726acc1f1498d1400e8e6cd": [
+   "reworded"
+  ],
+  "5726da89dd62a815002e92b5": [
+   "reworded"
+  ],
+  "5726e08e5951b619008f8112": [
+   "reworded"
+  ],
+  "5726e08e5951b619008f8111": [
+   "reworded"
+  ],
+  "5726e08e5951b619008f8110": [
+   "reworded"
+  ],
+  "57290ee2af94a219006aa001": [
+   "reworded"
+  ],
+  "572ff673b2c2fd140056866b": [
+   "reworded"
+  ],
+  "5730b2312461fd1900a9cfad": [
+   "reworded"
+  ],
+  "5733f1784776f41900661577": [
+   "translated"
+  ]
+ }
+}

@@ -10,7 +10,7 @@ def encode(text: str) -> np.ndarray:
     v = np.zeros(512, dtype=np.float32)
     for w in words(text):
         for i in range(len(w)):
-            v[sum(ord(c) * 31**k for k, c in enumerate(w[i:i + 3])) % 512] += 1
+            v[sum(ord(c) * 31**k for k, c in enumerate(w[i : i + 3])) % 512] += 1
     return v / max(1e-9, float(np.linalg.norm(v)))
 
 
@@ -52,8 +52,9 @@ def test_a_question_about_oneself_is_never_shared(cache):
     assert cache.store(question, "300 €", SHOP) is None  # nobody to keep it for
 
 
-@pytest.mark.parametrize("text", ["¿Dónde está mi pedido?", "Where is my card?", "pedido de ana@example.com",
-                                  "IBAN ES00 1111 2222 3333 4444 5555", "llama al 600 000 000"])
+@pytest.mark.parametrize(
+    "text", ["¿Dónde está mi pedido?", "Where is my card?", "pedido de ana@example.com", "IBAN ES00 1111 2222 3333 4444 5555", "llama al 600 000 000"]
+)
 def test_personal(text):
     assert personal(text)
 

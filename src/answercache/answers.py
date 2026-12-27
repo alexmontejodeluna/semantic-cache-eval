@@ -18,8 +18,10 @@ from .llm import Model
 from .text import correct, plain
 
 ABSTAIN = "No consta en los documentos."
-SYSTEM = ("Eres el asistente interno de una empresa. Lee los documentos y responde a la pregunta en español, con una sola frase breve. "
-          f"Usa solo los documentos. Si ninguno habla de lo que se pregunta, responde exactamente: {ABSTAIN}")
+SYSTEM = (
+    "Eres el asistente interno de una empresa. Lee los documentos y responde a la pregunta en español, con una sola frase breve. "
+    f"Usa solo los documentos. Si ninguno habla de lo que se pregunta, responde exactamente: {ABSTAIN}"
+)
 SENTENCE = re.compile(r"(?<=[.!?…»”\"])\s+(?=[A-ZÁÉÍÓÚÑ¿¡\"«“\d])")
 OUT = ROOT / "results" / "answers.jsonl"
 
@@ -68,9 +70,17 @@ def main(argv=None) -> None:
         best = np.argsort(-scores, kind="stable")[:3]
         user = "Documentos:\n" + "\n".join(f"[{k}] {pieces[j]}" for k, j in enumerate(best, 1)) + f"\n\nPregunta: {text}"
         out = model.ask(SYSTEM, user)
-        row = {"id": q.id, "form": form, "scores": [round(float(scores[j]), 6) for j in best], "answer": out["answer"], "words": len(out["answer"].split()),
-               "confidence": float(np.mean(out["logprobs"])), "seconds": out["seconds"], "refused": "no consta" in plain(out["answer"]),
-               "correct": correct(out["answer"], q.gold)}
+        row = {
+            "id": q.id,
+            "form": form,
+            "scores": [round(float(scores[j]), 6) for j in best],
+            "answer": out["answer"],
+            "words": len(out["answer"].split()),
+            "confidence": float(np.mean(out["logprobs"])),
+            "seconds": out["seconds"],
+            "refused": "no consta" in plain(out["answer"]),
+            "correct": correct(out["answer"], q.gold),
+        }
         with open(OUT, "a", encoding="utf-8") as handle:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
         if i % 40 == 0:

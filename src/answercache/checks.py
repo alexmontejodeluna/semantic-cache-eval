@@ -26,10 +26,32 @@ KINDS = {
     "manner": r"\bcomo\b|\bhow (?:do|can|to|does|did|is)\b",
 }
 NEGATION = re.compile(r"\b(no|nunca|ningun[oa]?|sin|jamas|not|never|without|cannot|can't|won't|don't|didn't|isn't|doesn't|wasn't|haven't|hasn't)\b")
-SMALL = {"uno": "1", "dos": "2", "tres": "3", "cuatro": "4", "cinco": "5", "seis": "6", "siete": "7", "ocho": "8", "nueve": "9", "diez": "10",
-         "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10"}
-STOP_EN = set("a an the of to in on at for from by with and or is are was were be been do does did can could i my me you your it its this that "
-              "have has had will would there what which how when where why who if so as not no am im i'm".split())
+SMALL = {
+    "uno": "1",
+    "dos": "2",
+    "tres": "3",
+    "cuatro": "4",
+    "cinco": "5",
+    "seis": "6",
+    "siete": "7",
+    "ocho": "8",
+    "nueve": "9",
+    "diez": "10",
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+    "ten": "10",
+}
+STOP_EN = set(
+    "a an the of to in on at for from by with and or is are was were be been do does did can could i my me you your it its this that "
+    "have has had will would there what which how when where why who if so as not no am im i'm".split()
+)
 
 
 @lru_cache(maxsize=100_000)
@@ -70,7 +92,7 @@ def near(a: str, b: str) -> bool:
         diff = [i for i in range(len(a)) if a[i] != b[i]]
         return len(diff) == 1 or len(diff) == 2 and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]]
     short, long = sorted((a, b), key=len)
-    return any(long[:i] + long[i + 1:] == short for i in range(len(long)))
+    return any(long[:i] + long[i + 1 :] == short for i in range(len(long)))
 
 
 def in_words(name: str, question: str) -> bool:
@@ -99,8 +121,22 @@ def differences(asked: str, stored: str) -> list[str]:
 
 # ---------------------------------------------------------------- numbers for a learned check
 
-FEATURES = ["e5", "minilm", "shared", "missing", "added", "numbers", "names", "question", "question unknown", "negation", "length",
-            "entails", "entailed", "contradicts"]
+FEATURES = [
+    "e5",
+    "minilm",
+    "shared",
+    "missing",
+    "added",
+    "numbers",
+    "names",
+    "question",
+    "question unknown",
+    "negation",
+    "length",
+    "entails",
+    "entailed",
+    "contradicts",
+]
 
 
 def overlap(asked: str, stored: str) -> tuple[float, float, float]:
@@ -116,10 +152,18 @@ def overlap(asked: str, stored: str) -> tuple[float, float, float]:
 
 def features(asked: str, stored: str, e5: float, minilm: float, forward=(0.0, 1.0, 0.0), backward=(0.0, 1.0, 0.0)) -> list[float]:
     found = differences(asked, stored)
-    return [e5, minilm, *overlap(asked, stored), *(float(k in found) for k in ("numbers", "names", "question")),
-            float("other" in (kind(asked), kind(stored))), float("negation" in found),
-            abs(math.log((1 + len(_words(asked))) / (1 + len(_words(stored))))), forward[0], backward[0],
-            max(forward[2], backward[2])]
+    return [
+        e5,
+        minilm,
+        *overlap(asked, stored),
+        *(float(k in found) for k in ("numbers", "names", "question")),
+        float("other" in (kind(asked), kind(stored))),
+        float("negation" in found),
+        abs(math.log((1 + len(_words(asked))) / (1 + len(_words(stored))))),
+        forward[0],
+        backward[0],
+        max(forward[2], backward[2]),
+    ]
 
 
 @dataclass
@@ -149,7 +193,9 @@ class Learned:
         def loss(p):
             s = z @ p[:-1] + p[-1]
             error = 1 / (1 + np.exp(-s)) - y
-            return (w * (np.logaddexp(0, s) - y * s)).sum() + penalty * (p[:-1] ** 2).sum() / 2, np.append(z.T @ (w * error) + penalty * p[:-1], (w * error).sum())
+            return (w * (np.logaddexp(0, s) - y * s)).sum() + penalty * (p[:-1] ** 2).sum() / 2, np.append(
+                z.T @ (w * error) + penalty * p[:-1], (w * error).sum()
+            )
 
         p = minimize(loss, np.zeros(x.shape[1] + 1), jac=True, method="L-BFGS-B").x
         return cls(list(names), *(np.round(v, 6).tolist() for v in (mean, sd, p[:-1])), round(float(p[-1]), 6))
@@ -158,12 +204,18 @@ class Learned:
 # ---------------------------------------------------------------- a model that says yes or no
 
 ASK = {
-    "es": ("Vas a leer dos preguntas de dos personas. Decide si piden exactamente el mismo dato, de modo que la misma respuesta sirva para "
-           "las dos. Si preguntan por cosas distintas, aunque hablen del mismo tema, la respuesta es no. Contesta solo sí o no.",
-           "Pregunta 1: {stored}\nPregunta 2: {asked}", ("sí", "no")),
-    "en": ("You will read two messages from two customers of a bank. Decide if both have exactly the same problem or question, so that the "
-           "same help article answers both. If they need different help, even on the same topic, the answer is no. Reply only yes or no.",
-           "Message 1: {stored}\nMessage 2: {asked}", ("yes", "no")),
+    "es": (
+        "Vas a leer dos preguntas de dos personas. Decide si piden exactamente el mismo dato, de modo que la misma respuesta sirva para "
+        "las dos. Si preguntan por cosas distintas, aunque hablen del mismo tema, la respuesta es no. Contesta solo sí o no.",
+        "Pregunta 1: {stored}\nPregunta 2: {asked}",
+        ("sí", "no"),
+    ),
+    "en": (
+        "You will read two messages from two customers of a bank. Decide if both have exactly the same problem or question, so that the "
+        "same help article answers both. If they need different help, even on the same topic, the answer is no. Reply only yes or no.",
+        "Message 1: {stored}\nMessage 2: {asked}",
+        ("yes", "no"),
+    ),
 }
 
 
@@ -175,3 +227,23 @@ class Judge:
         out = self.model.ask(self.system, self.user.format(asked=asked, stored=stored), choices=self.choices)
         yes, no = (out["choices"][c] for c in self.choices)
         return {"score": round(yes / (yes + no), 6) if yes + no > 0 else 0.5, "said": out["answer"], "seconds": out["seconds"]}
+
+
+# ---------------------------------------------------------------- ready to put in front of the customer
+
+
+class FullCheck:
+    """The learned check with everything it needs: a second encoder and an inference model. About a tenth of a second on two CPU cores."""
+
+    name = "learned"
+
+    def __init__(self, learned: Learned, threshold: float):
+        from .embed import Encoder, Entailment
+
+        self.learned, self.threshold, self.minilm, self.entails = learned, threshold, Encoder("minilm"), Entailment()
+
+    def __call__(self, asked: str, stored: str, similarity: float) -> tuple[bool, float, list[str]]:
+        a, b = self.minilm.questions([asked, stored])
+        x = features(asked, stored, similarity, float(a @ b), self.entails(asked, stored), self.entails(stored, asked))
+        score = float(self.learned(x)[0])
+        return score >= self.threshold, score, differences(asked, stored) + (["score"] if score < self.threshold else [])

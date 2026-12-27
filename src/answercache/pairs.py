@@ -35,9 +35,20 @@ def documents(part: str, encoders: dict) -> list[dict]:
                 mine = {k: e.questions([text])[0] for k, e in encoders.items()}
                 near = vectors["e5"] @ mine["e5"]
                 j = int(near.argmax())
-                rows.append({"id": q.id, "form": form, "cluster": q.paragraph, "known": q.half == half, "asked": text, "stored": stored[j].text,
-                             "stored_id": stored[j].id, **{k: round(float(vectors[k][j] @ mine[k]), 6) for k in encoders},
-                             "right": stored[j].id == q.id or same_answer(q, stored[j]), "same_question": stored[j].id == q.id})
+                rows.append(
+                    {
+                        "id": q.id,
+                        "form": form,
+                        "cluster": q.paragraph,
+                        "known": q.half == half,
+                        "asked": text,
+                        "stored": stored[j].text,
+                        "stored_id": stored[j].id,
+                        **{k: round(float(vectors[k][j] @ mine[k]), 6) for k in encoders},
+                        "right": stored[j].id == q.id or same_answer(q, stored[j]),
+                        "same_question": stored[j].id == q.id,
+                    }
+                )
     return rows
 
 
@@ -50,9 +61,20 @@ def bank(part: str, encoders: dict) -> list[dict]:
         for i, m in enumerate(m for m in messages if m.part == part):
             mine = {k: e.questions([m.text])[0] for k, e in encoders.items()}
             j = int((vectors["e5"] @ mine["e5"]).argmax())
-            rows.append({"id": f"{part}-{i}", "form": "message", "cluster": m.intent, "known": m.half == half, "asked": m.text, "stored": stored[j].text,
-                         "stored_id": stored[j].intent, **{k: round(float(vectors[k][j] @ mine[k]), 6) for k in encoders},
-                         "right": stored[j].intent == m.intent, "same_question": stored[j].intent == m.intent})
+            rows.append(
+                {
+                    "id": f"{part}-{i}",
+                    "form": "message",
+                    "cluster": m.intent,
+                    "known": m.half == half,
+                    "asked": m.text,
+                    "stored": stored[j].text,
+                    "stored_id": stored[j].intent,
+                    **{k: round(float(vectors[k][j] @ mine[k]), 6) for k in encoders},
+                    "right": stored[j].intent == m.intent,
+                    "same_question": stored[j].intent == m.intent,
+                }
+            )
     return rows
 
 
@@ -69,5 +91,7 @@ def read(name: str, part: str) -> list[dict]:
 
 def summary(rows: list[dict]) -> str:
     known = [r for r in rows if r["known"]]
-    return (f"{len(rows)} requests, {len(known)} known; the closest is the right one in {np.mean([r['right'] for r in known]):.1%} of the known "
-            f"and in {np.mean([r['right'] for r in rows if not r['known']]):.1%} of the new")
+    return (
+        f"{len(rows)} requests, {len(known)} known; the closest is the right one in {np.mean([r['right'] for r in known]):.1%} of the known "
+        f"and in {np.mean([r['right'] for r in rows if not r['known']]):.1%} of the new"
+    )

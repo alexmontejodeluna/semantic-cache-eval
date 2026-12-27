@@ -71,17 +71,29 @@ def create_app(cache: AnswerCache, ask, audit: float = 0.0, draw=random.random):
             fresh = ((out.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
             add("audit" if agree(fresh, found.answer) else "audit: different")
             return out, head | {"X-Answer-Cache": "audit"}
-        return {"id": f"cache-{found.id}", "object": "chat.completion", "created": int(time.time()), "model": body.get("model", ""),
-                "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": found.answer}}],
-                "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}, head
+        return {
+            "id": f"cache-{found.id}",
+            "object": "chat.completion",
+            "created": int(time.time()),
+            "model": body.get("model", ""),
+            "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": found.answer}}],
+            "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+        }, head
 
     @app.post("/v1/chat/completions")
-    async def chat(request: Request, x_tenant: str = Header(""), x_audience: str = Header("public"), x_documents: str = Header(""),
-                   x_user: str = Header(""), x_answer_cache: str = Header("")):
+    async def chat(
+        request: Request,
+        x_tenant: str = Header(""),
+        x_audience: str = Header("public"),
+        x_documents: str = Header(""),
+        x_user: str = Header(""),
+        x_answer_cache: str = Header(""),
+    ):
         body = await request.json()
         system = [m for m in body.get("messages") or [] if m.get("role") == "system"]
-        assistant = hashlib.sha256(json.dumps([body.get("model"), system, body.get("temperature"), body.get("max_tokens"), body.get("response_format")],
-                                              sort_keys=True).encode()).hexdigest()
+        assistant = hashlib.sha256(
+            json.dumps([body.get("model"), system, body.get("temperature"), body.get("max_tokens"), body.get("response_format")], sort_keys=True).encode()
+        ).hexdigest()
         scope = Scope(x_tenant, x_audience, x_documents, assistant) if x_tenant and x_answer_cache != "bypass" else None
         out, head = await run_in_threadpool(answer, body, scope, x_user)
         return JSONResponse(out, headers=head)

@@ -67,15 +67,15 @@ class CodeCheck:
 
 
 class AnswerCache:
-    def __init__(self, encode, check=None, path: str | Path = ":memory:", ttl: float = 86_400, floor: float = 0.85,
-                 personal=personal, clock=time.time):
+    def __init__(self, encode, check=None, path: str | Path = ":memory:", ttl: float = 86_400, floor: float = 0.85, personal=personal, clock=time.time):
         """`encode`: text -> unit vector. `check`: (asked, stored, similarity) -> (yes or no, score, reasons). `personal`: is this
         question about whoever asks? The default is strict: it also holds back "how do I activate my card", which has one answer for all."""
         self.personal = personal
         self.encode, self.check, self.ttl, self.floor, self.clock = encode, check or CodeCheck(), ttl, floor, clock
         self.db, self.lock = sqlite3.connect(str(path), check_same_thread=False), threading.RLock()
-        self.db.execute("CREATE TABLE IF NOT EXISTS answers "
-                        "(id INTEGER PRIMARY KEY, scope TEXT, question TEXT, exact TEXT, answer TEXT, vector BLOB, expires REAL)")
+        self.db.execute(
+            "CREATE TABLE IF NOT EXISTS answers (id INTEGER PRIMARY KEY, scope TEXT, question TEXT, exact TEXT, answer TEXT, vector BLOB, expires REAL)"
+        )
         self.db.execute("CREATE INDEX IF NOT EXISTS by_scope ON answers (scope, exact)")
         self.vectors: dict[str, tuple[list[int], np.ndarray]] = {}
 
@@ -104,8 +104,9 @@ class AnswerCache:
             return Result(why=["personal" if scope.tenant else "no tenant"])
         with self.lock:
             now, key = self.clock(), where.key()
-            row = self.db.execute("SELECT id, question, answer FROM answers WHERE scope = ? AND exact = ? AND expires > ? ORDER BY id DESC",
-                                  (key, self._exact(question), now)).fetchone()
+            row = self.db.execute(
+                "SELECT id, question, answer FROM answers WHERE scope = ? AND exact = ? AND expires > ? ORDER BY id DESC", (key, self._exact(question), now)
+            ).fetchone()
             if row:
                 return Result(row[2], row[0], row[1], 1.0, 1.0, ["same words"])
             ids, vectors = self._rows(key)
@@ -131,8 +132,10 @@ class AnswerCache:
         key, vector = where.key(), np.asarray(self.encode(question), dtype=np.float32)
         with self.lock, self.db:
             ids, vectors = self._rows(key)
-            done = self.db.execute("INSERT INTO answers (scope, question, exact, answer, vector, expires) VALUES (?, ?, ?, ?, ?, ?)",
-                                   (key, question, self._exact(question), answer, vector.tobytes(), self.clock() + self.ttl))
+            done = self.db.execute(
+                "INSERT INTO answers (scope, question, exact, answer, vector, expires) VALUES (?, ?, ?, ?, ?, ?)",
+                (key, question, self._exact(question), answer, vector.tobytes(), self.clock() + self.ttl),
+            )
             self.vectors[key] = ([*ids, done.lastrowid], np.vstack([vectors, vector]) if len(ids) else vector[None])
             return done.lastrowid
 
