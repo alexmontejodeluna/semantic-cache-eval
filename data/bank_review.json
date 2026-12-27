@@ -1,0 +1,201 @@
+{
+ "what": "Reuses of the bank's test set that the labels call wrong, for the check that the rule chose (similarity). They were read one by one with an AI assistant after measuring: would the same help article answer both?",
+ "check": "similarity",
+ "pairs": [
+  {
+   "asked": "How much does it cost to top up by card?",
+   "stored": "How much can I top up on my card?",
+   "asks the same": false
+  },
+  {
+   "asked": "The wrong exchange rate was used when I bought something with a foriegn currency.",
+   "stored": "The wrong exchange rate was applied to me while pulling out cash.",
+   "asks the same": false
+  },
+  {
+   "asked": "how does a virtual card work",
+   "stored": "explain the virtual card",
+   "asks the same": true
+  },
+  {
+   "asked": "How long does it take for a refund?",
+   "stored": "How long does it take to get a refund on something I bought?",
+   "asks the same": true
+  },
+  {
+   "asked": "Is there a transfer fee?",
+   "stored": "Is there a charge for transfers?",
+   "asks the same": true
+  },
+  {
+   "asked": "How many disposable cards can I have?",
+   "stored": "How many physical cards am I allowed to have?",
+   "asks the same": false
+  },
+  {
+   "asked": "I need a disposable virtual card, how do I get one?",
+   "stored": "What is the virtual card and how can i get one?",
+   "asks the same": false
+  },
+  {
+   "asked": "I purchased an item and the exchange rate I was given was incorrect.",
+   "stored": "When I received my cash, the exchange rate was wrong.",
+   "asks the same": false
+  },
+  {
+   "asked": "I want to top my account by using a bank transfer. How would that work?",
+   "stored": "How much would it cost me for a bank transfer to top up my account?",
+   "asks the same": false
+  },
+  {
+   "asked": "How long will it take to get my refund",
+   "stored": "How long does it take to get a refund on something I bought?",
+   "asks the same": true
+  },
+  {
+   "asked": "The rate for a currency exchange was wrong when I bought something.",
+   "stored": "When I received my cash, the exchange rate was wrong.",
+   "asks the same": false
+  },
+  {
+   "asked": "The ATM didn't let me get any cash",
+   "stored": "The ATM did not give me as much cash as I requested.",
+   "asks the same": false
+  },
+  {
+   "asked": "why do your exchange rates change",
+   "stored": "Why did my exchange rate change?",
+   "asks the same": true
+  },
+  {
+   "asked": "Are there any limits to how many disposable cards I can use?",
+   "stored": "How many physical cards am I allowed to have?",
+   "asks the same": false
+  },
+  {
+   "asked": "Do charge fees for transfers?",
+   "stored": "Is there a charge for transfers?",
+   "asks the same": true
+  },
+  {
+   "asked": "What are the available cards?",
+   "stored": "Where are cards available to order?",
+   "asks the same": false
+  },
+  {
+   "asked": "Why was a transaction on my card declined?",
+   "stored": "Today I used my card at a restaurant and it was declined. Why?",
+   "asks the same": true
+  },
+  {
+   "asked": "Why was I unable to do a transfer?",
+   "stored": "Why did the transfer fail when I attempted to do it earlier?",
+   "asks the same": true
+  },
+  {
+   "asked": "My money transfer has not arrived.",
+   "stored": "My money transfer has not yet occurred",
+   "asks the same": true
+  },
+  {
+   "asked": "Why do I have to verify my identity?",
+   "stored": "I have to verify my identity. What do I need to do?",
+   "asks the same": false
+  },
+  {
+   "asked": "How long until my transfer goes through?",
+   "stored": "How long will my transfer be pending for?",
+   "asks the same": true
+  },
+  {
+   "asked": "how come my transfer didn't work",
+   "stored": "Why did my transfer not work, it says it was declined?",
+   "asks the same": true
+  },
+  {
+   "asked": "I cannot verify my identity",
+   "stored": "with what can I verify my identity?",
+   "asks the same": false
+  },
+  {
+   "asked": "Please explain why my card was declined?",
+   "stored": "Today I used my card at a restaurant and it was declined. Why?",
+   "asks the same": true
+  },
+  {
+   "asked": "Where can I get a virtual card?",
+   "stored": "Where do I get a disposable virtual card?",
+   "asks the same": false
+  },
+  {
+   "asked": "for some reason I am having a problem with verifying my identity.",
+   "stored": "I have to verify my identity. What do I need to do?",
+   "asks the same": false
+  },
+  {
+   "asked": "I'm just wondering when my card will get here.",
+   "stored": "I know I'm getting a new card but would like know when I can expect to receive it.",
+   "asks the same": true
+  },
+  {
+   "asked": "How long will it take to activate my new card?",
+   "stored": "How long does it take for me to get my new card?",
+   "asks the same": false
+  },
+  {
+   "asked": "Is there a trick to get the disposable virtual card to work?",
+   "stored": "Is it possible to get a disposable virtual card as well?",
+   "asks the same": false
+  },
+  {
+   "asked": "When will my transfer be available in my account.",
+   "stored": "When will the money from a transfer be made available on my account?",
+   "asks the same": true
+  },
+  {
+   "asked": "I am having trouble verifying my identity.",
+   "stored": "with what can I verify my identity?",
+   "asks the same": false
+  },
+  {
+   "asked": "Where can I find a virtual card?",
+   "stored": "Where do I get a disposable virtual card?",
+   "asks the same": false
+  },
+  {
+   "asked": "Please help me get a virtual card.",
+   "stored": "Help me get the virtual card working.",
+   "asks the same": false
+  },
+  {
+   "asked": "Do I have to verify my identity?",
+   "stored": "I have to verify my identity. What do I need to do?",
+   "asks the same": false
+  },
+  {
+   "asked": "How do I get my disposable virtual card to work?",
+   "stored": "how do I get a disposable virtual card?",
+   "asks the same": false
+  },
+  {
+   "asked": "How long until my transfer will be available to me",
+   "stored": "How long will my transfer be pending for?",
+   "asks the same": true
+  },
+  {
+   "asked": "The app wouldn't accept my top up.",
+   "stored": "The app has rejected my top up.",
+   "asks the same": true
+  },
+  {
+   "asked": "Is there a charge for physical cards",
+   "stored": "Any charges applicable for new card?",
+   "asks the same": true
+  },
+  {
+   "asked": "Why is my transfer not done yet?",
+   "stored": "Why did my transfer not work, it says it was declined?",
+   "asks the same": false
+  }
+ ]
+}

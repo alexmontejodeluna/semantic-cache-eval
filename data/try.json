@@ -3,5 +3,6 @@
  {"set": "documents", "label": ["Who or where", "Quién o dónde"], "stored": "¿Quién desarrolló un indicador de motor de vapor exitoso para Charles Porter?", "asked": "¿Dónde se mostraba el indicador de la máquina de vapor Charles Porter?"},
  {"set": "documents", "label": ["Typed in a hurry", "Escrita con prisa"], "stored": "¿Durante qué década el campus comenzó a parecer más moderno?", "asked": "durante que decada el cmapus cmoenzo a parecer mas moderno"},
  {"set": "documents", "label": ["Two presidents", "Dos presidentes"], "stored": "¿Qué presidente de Columbia fue a Harvard?", "asked": "¿Quién es el presidente costarricense que fue a Harvard?"},
- {"set": "documents", "label": ["One or another", "Uno u otro"], "stored": "¿Cuál es el nombre de un algoritmo útil para probar adecuadamente la primalidad de los números grandes?", "asked": "¿Cuál es el nombre de otro algoritmo útil para probar adecuadamente la primalidad de los números grandes?"}
+ {"set": "documents", "label": ["One or another", "Uno u otro"], "stored": "¿Cuál es el nombre de un algoritmo útil para probar adecuadamente la primalidad de los números grandes?", "asked": "¿Cuál es el nombre de otro algoritmo útil para probar adecuadamente la primalidad de los números grandes?"},
+ {"set": "bank", "label": ["At the bank", "En el banco"], "stored": "The wrong exchange rate was applied to me while pulling out cash.", "asked": "The wrong exchange rate was used when I bought something with a foriegn currency."}
 ]

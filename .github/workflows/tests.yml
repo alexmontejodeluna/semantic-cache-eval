@@ -17,6 +17,8 @@ jobs:
         run: ruff check src tests
       - name: Tests (no model, no network)
         run: pytest -q
+      - name: The README says what the results say
+        run: python -m answercache.report
 
   docker:
     runs-on: ubuntu-latest

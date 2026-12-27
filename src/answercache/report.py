@@ -18,7 +18,7 @@ LABEL = {
     "same words": "Same words",
     "similarity": "Similarity",
     "similarity + code": "Similarity + differences found by code",
-    "learned": "**Learned check**",
+    "learned": "Learned check",
     "judge 2B": "2B model as judge",
     "judge 4B": "4B model as judge",
     "learned + 4B": "Learned check + 4B judge",
@@ -48,11 +48,12 @@ def cost(check: str, timing: dict) -> str:
 
 
 def table(metrics: dict, timing: dict) -> str:
-    rows = ["| What says yes | Calls saved per 100 | Wrong answers per 100 | Added time |", "|---|---:|---:|---:|---:|"]
+    rows = ["| What says yes | Calls saved per 100 | Wrong answers per 100 | Added time |", "|---|---:|---:|---:|"]
     for k in ORDER:
         d = metrics["checks"][k]
         saved, wrong = (f"{d[f]:.1f} ({d[f + '_ci'][0]:.1f}–{d[f + '_ci'][1]:.1f})" for f in ("saved", "wrong"))
-        rows.append(f"| {LABEL[k]} | {saved} | {wrong} | {cost(k, timing)} |")
+        label = f"**{LABEL[k]}** (chosen)" if k == metrics["decision"] else LABEL[k]
+        rows.append(f"| {label} | {saved} | {wrong} | {cost(k, timing)} |")
     return "\n".join(rows)
 
 
@@ -69,7 +70,7 @@ def margin(metrics: dict) -> str:
 def alarm(result: dict) -> str:
     rows = [
         "| 1,000 streams of 1,000 requests | Streams in which it rang | Answers reused | Right without the cache, wrong with it | The other way round |",
-        "|---|---:|---:|---:|",
+        "|---|---:|---:|---:|---:|",
     ]
     names = {"no cache": "No cache", "right reuses only": "A cache that is always right", "loose cache": "A loose cache (similarity 0.90)"}
     for k, label in names.items():
@@ -85,7 +86,7 @@ def blocks() -> dict[str, str]:
 
 def fill(text: str) -> str:
     for name, body in blocks().items():
-        text, n = re.subn(rf"(<!-- {name} -->\n).*?(\n<!-- /{name} -->)", lambda m, body=body: m[1] + body + m[2], text, flags=re.S)
+        text, n = re.subn(rf"(<!-- {name} -->\n).*?(<!-- /{name} -->)", lambda m, body=body: m[1] + body + "\n" + m[2], text, flags=re.S)
         if n != 1:
             raise SystemExit(f"README.md needs one block called {name}")
     return text
@@ -94,7 +95,8 @@ def fill(text: str) -> str:
 def sentences() -> list[str]:
     from .sentences import figures
 
-    return figures(load("metrics"), load("timing"), load("alarm"), json.loads((ROOT / "data" / "review.json").read_text(encoding="utf-8")))
+    review, bank = (json.loads((ROOT / "data" / f"{name}.json").read_text(encoding="utf-8")) for name in ("review", "bank_review"))
+    return figures(load("metrics"), load("timing"), load("alarm"), review, bank)
 
 
 def main() -> None:

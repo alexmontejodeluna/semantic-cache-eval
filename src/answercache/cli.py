@@ -27,7 +27,7 @@ def build(args):
 
     spec = json.loads((ROOT / "data_spec" / "checks.json").read_text(encoding="utf-8"))[args.tuned_on]
     encoder = Encoder("e5")
-    check = FullCheck(Learned(**spec["learned"]), spec["thresholds"]["learned"]) if args.check == "learned" else CodeCheck(args.similarity)
+    check = FullCheck(Learned(**spec["learned"]), spec["with margin"]["learned"]) if args.check == "learned" else CodeCheck(args.similarity)
     cache = AnswerCache(lambda text: encoder.questions([text])[0], check, args.db, args.ttl)
     return create_app(cache, upstream(args.upstream, os.environ.get("UPSTREAM_API_KEY", "")), args.audit)
 

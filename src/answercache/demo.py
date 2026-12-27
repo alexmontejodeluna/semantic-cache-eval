@@ -46,8 +46,9 @@ def tries(spec: dict) -> list[dict]:
 
 
 def build() -> dict:
+    timing = json.loads((ROOT / "results" / "timing.json").read_text(encoding="utf-8"))
     spec, metrics = json.loads(SPEC.read_text(encoding="utf-8")), json.loads(METRICS.read_text(encoding="utf-8"))
-    out = {"sets": {}, "try": tries(spec), "start": "learned", "code": code()}
+    out = {"sets": {}, "try": tries(spec), "start": "learned", "timing": timing, "code": code()}
     for name in pairs.SETS:
         rows = pairs.read(name, "test")
         score = all_scores(rows, spec[name])

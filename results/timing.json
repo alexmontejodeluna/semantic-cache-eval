@@ -1,0 +1,9 @@
+{
+ "encode": 3.041,
+ "code": 0.071,
+ "learned": 72.567,
+ "search in 10,000": 4.289,
+ "judge 2B": 740.0,
+ "judge 4B": 1926.0,
+ "answer": 4766.0
+}

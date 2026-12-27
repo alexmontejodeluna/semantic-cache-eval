@@ -19,7 +19,7 @@ STYLE = {
     "judge 4B": ("#1d63b8", "4B judge"),
     "learned + 4B": ("#d6391b", "Learned + 4B judge"),
 }
-TITLE = {"documents": "Questions about company documents (Spanish)", "bank": "Messages from customers of a bank (English)"}
+TITLE = {"documents": "Questions about documents (Spanish)", "bank": "Messages from customers of a bank (English)"}
 
 
 def main() -> None:
@@ -46,7 +46,7 @@ def main() -> None:
             m = metrics[name]["checks"][check]
             ax.plot(m["wrong"], m["saved"], "o", ms=8, color=color, mec="white", mew=1.6, zorder=4)
         ax.axvline(BUDGET, color=INK, lw=1, ls=(0, (4, 4)))
-        ax.set(xlim=(0, 4), ylim=(0, 50), xlabel="Wrong answers per 100 requests")
+        ax.set(xlim=(0, 4), ylim=(0, 56), xlabel="Wrong answers per 100 requests")
         ax.set_title(TITLE[name], loc="left", fontsize=12, fontweight="bold")
         ax.grid(color=GRID, lw=0.8)
         ax.set_axisbelow(True)
@@ -55,7 +55,7 @@ def main() -> None:
         ax.tick_params(length=0)
     axes[0].set_ylabel("Model calls saved per 100 requests")
     axes[0].text(BUDGET + 0.05, 1.2, "limit: 1 in 100", fontsize=10, color=SOFT)
-    axes[1].legend(frameon=False, loc="upper left", fontsize=10.5)
+    axes[1].legend(frameon=False, loc="upper right", fontsize=10.5, ncols=2)
     fig.tight_layout()
     fig.savefig(ROOT / "docs" / "tradeoff.png", dpi=150)
 

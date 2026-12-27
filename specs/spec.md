@@ -67,3 +67,11 @@ answer, and ring when they come back with different retrieval scores. He asked f
   of reviews: **10% of the hits**.
 
 My expectation, written now: the alarm detects reuse, not error, so it will ring as often with a cache that works well.
+
+## After measuring
+
+- `study.compare` applies the decision rule. It gives the **learned check** for documents and **similarity** for the bank. *Learned + 4B* saved more than the learned check on
+  documents in 97.2% of the resamples and more than similarity in the bank in 95.8%; the rule asked for 97.5%.
+- Item 3: with the interval included, no check except "same words" keeps the limit when its threshold spends all of it on the design set.
+- My expectation about the alarm was right: it rang in all the streams with a cache that only makes right reuses.
+- The wrong reuses of the bank were read after measuring: `data/bank_review.json`.
