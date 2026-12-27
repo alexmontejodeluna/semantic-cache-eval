@@ -9,8 +9,7 @@ import numpy as np
 
 from . import checks, pairs
 from .assets import ROOT
-from .checks import Learned
-from .study import METRICS, SPEC, scores, table
+from .study import METRICS, SPEC, all_scores
 
 DOCS, STEPS, EXAMPLES = ROOT / "docs", 60, 60
 TRY = json.loads((ROOT / "data" / "try.json").read_text(encoding="utf-8")) if (ROOT / "data" / "try.json").exists() else []
@@ -28,16 +27,17 @@ def curve(rows: list[dict], score: np.ndarray, frozen: float) -> dict:
     return {"grid": [round(float(t), 6) for t in grid], "points": points, "frozen": int(np.flatnonzero(grid == frozen)[0])}
 
 
+def code() -> dict:
+    """The patterns of the check in code, for the copy in JavaScript that runs in the page."""
+    return {"kinds": checks.KINDS, "negation": checks.NEGATION.pattern, "small": checks.SMALL, "stop": sorted(checks.STOP | checks.STOP_EN)}
+
+
 def build() -> dict:
     spec, metrics = json.loads(SPEC.read_text(encoding="utf-8")), json.loads(METRICS.read_text(encoding="utf-8"))
-    out = {
-        "sets": {},
-        "try": TRY,
-        "code": {"kinds": checks.KINDS, "negation": checks.NEGATION.pattern, "small": checks.SMALL, "stop": sorted(checks.STOP | checks.STOP_EN)},
-    }
+    out = {"sets": {}, "try": TRY, "code": code()}
     for name in pairs.SETS:
         rows = pairs.read(name, "test")
-        score = scores(rows, spec[name], Learned(**spec[name]["learned"])(table(rows)))
+        score = all_scores(rows, spec[name])
         score.pop("same words")
         pick = random.Random(1)
         groups = {

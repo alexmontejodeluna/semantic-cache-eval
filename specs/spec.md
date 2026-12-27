@@ -35,6 +35,12 @@ The cache proposes the closest stored question (multilingual-e5-small) and a che
 | learned | logistic regression on both similarities, shared words, the differences found by code and an inference model (mDeBERTa) |
 | judge 2B, judge 4B | a local model that is asked if both questions ask for the same; its probability of "yes" |
 
+**Added on 27 December after the design set was measured and before the test set was:** *learned + 4B*, the learned check with the opinion of the 4B judge
+as one more number. It goes last in the table, as the dearest one. On the design set it saved more than the others in the bank. The most confident "wrong"
+reuses of the bank were messages that ask the same and have different labels ("Is there a money transfer fee?", "Is there a charge for transfers?"), so the
+wrong reuses of the chosen check in the bank's test set will be read one by one and reported apart. The rule does not change because of that. A threshold that spends the whole limit on the design set will go over it about half of the times, so each check is
+also reported with the threshold that gave at most 0.5 wrong answers per 100 on the design set.
+
 ## What is measured
 
 Per 100 requests, with half of them known: **calls saved** and **wrong answers**, that is, answers that belong to another question with another answer.
