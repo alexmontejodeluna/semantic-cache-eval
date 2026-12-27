@@ -1,0 +1,61 @@
+{
+ "alarm": {
+  "no cache": {
+   "streams": 1000,
+   "rang": 0,
+   "median_answers_until_it_rings": null,
+   "hits": 0.0,
+   "spoiled": 0.0,
+   "mended": 0.0,
+   "spoiled_before_it_rings": 0.0
+  },
+  "right reuses only": {
+   "streams": 1000,
+   "rang": 1000,
+   "median_answers_until_it_rings": 28.0,
+   "hits": 774.7,
+   "spoiled": 40.1,
+   "mended": 39.3,
+   "spoiled_before_it_rings": 0.0
+  },
+  "loose cache": {
+   "streams": 1000,
+   "rang": 1000,
+   "median_answers_until_it_rings": 23.0,
+   "hits": 779.4,
+   "spoiled": 72.0,
+   "mended": 32.0,
+   "spoiled_before_it_rings": 0.0
+  },
+  "requests": {
+   "distinct": 740,
+   "answered_right": 0.6324
+  }
+ },
+ "review": {
+  "hits": 1161,
+  "wrong": 215,
+  "reviewed": 116,
+  "found": {
+   "at random": 21.5,
+   "least similar": 76,
+   "type of question": 42,
+   "learned check": 113
+  },
+  "type_differs": 122,
+  "type_differs_and_wrong": 42
+ },
+ "review without hurried": {
+  "hits": 848,
+  "wrong": 200,
+  "reviewed": 85,
+  "found": {
+   "at random": 20.0,
+   "least similar": 72,
+   "type of question": 42,
+   "learned check": 83
+  },
+  "type_differs": 84,
+  "type_differs_and_wrong": 41
+ }
+}

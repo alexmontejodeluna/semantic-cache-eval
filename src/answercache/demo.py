@@ -12,7 +12,7 @@ from .assets import ROOT
 from .study import METRICS, SPEC, all_scores
 
 DOCS, STEPS, EXAMPLES = ROOT / "docs", 60, 60
-TRY = json.loads((ROOT / "data" / "try.json").read_text(encoding="utf-8")) if (ROOT / "data" / "try.json").exists() else []
+TRY = ROOT / "data" / "try.json"  # pairs of the test set that open the page, chosen by hand after measuring
 
 
 def curve(rows: list[dict], score: np.ndarray, frozen: float) -> dict:
@@ -32,9 +32,22 @@ def code() -> dict:
     return {"kinds": checks.KINDS, "negation": checks.NEGATION.pattern, "small": checks.SMALL, "stop": sorted(checks.STOP | checks.STOP_EN)}
 
 
+def tries(spec: dict) -> list[dict]:
+    """What each check said of the pairs that open the page."""
+    out = []
+    for item in json.loads(TRY.read_text(encoding="utf-8")):
+        rows = pairs.read(item["set"], "test")
+        i = next(i for i, r in enumerate(rows) if (r["asked"], r["stored"]) == (item["asked"], item["stored"]))
+        score = {k: float(s[i]) for k, s in all_scores(rows, spec[item["set"]]).items()}
+        limit = spec[item["set"]]["thresholds"]
+        said = {short: [round(score[k], 4), score[k] >= limit[k]] for short, k in (("similarity", "similarity"), ("learned", "learned"), ("judge", "judge 4B"))}
+        out.append({"asked": item["asked"], "stored": item["stored"], "label": item["label"], "right": rows[i]["right"], **said})
+    return out
+
+
 def build() -> dict:
     spec, metrics = json.loads(SPEC.read_text(encoding="utf-8")), json.loads(METRICS.read_text(encoding="utf-8"))
-    out = {"sets": {}, "try": TRY, "code": code()}
+    out = {"sets": {}, "try": tries(spec), "start": "learned", "code": code()}
     for name in pairs.SETS:
         rows = pairs.read(name, "test")
         score = all_scores(rows, spec[name])

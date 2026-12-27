@@ -66,7 +66,7 @@ def streams(encoder) -> dict:
         asks = pool[rng.integers(len(pool), size=WARMUP + HORIZON)]
         for name in out:
             stored = np.zeros(n, dtype=bool)
-            served, harm, hits = asks.copy(), np.zeros(len(asks), dtype=bool), 0
+            served, harm, mended, hits = asks.copy(), np.zeros(len(asks), dtype=bool), 0, 0
             if name != "no cache":
                 for t in range(WARMUP, len(asks)):  # the cache is switched on after the first 200 answers, and starts empty
                     i = asks[t]
@@ -75,10 +75,11 @@ def streams(encoder) -> dict:
                         j = int(np.where(ok, near[i], -2).argmax())
                         served[t], hits = j, hits + 1
                         harm[t] = right[i, i] and not right[i, j]
+                        mended += right[i, j] and not right[i, i]
                     else:
                         stored[i] = True
             at = rings(scores[asks], signature[served], refused[served])
-            out[name].append((at, hits, harm.sum(), harm[WARMUP : WARMUP + min(at, HORIZON)].sum()))
+            out[name].append((at, hits, harm.sum(), mended, harm[WARMUP : WARMUP + min(at, HORIZON)].sum()))
     report = {}
     for name, values in out.items():
         v = np.array(values)
@@ -88,15 +89,17 @@ def streams(encoder) -> dict:
             "median_answers_until_it_rings": float(np.median(v[:, 0])) if name != "no cache" else None,
             "hits": round(float(v[:, 1].mean()), 1),
             "spoiled": round(float(v[:, 2].mean()), 1),
-            "spoiled_before_it_rings": float(np.median(v[:, 3])),
+            "mended": round(float(v[:, 3].mean()), 1),
+            "spoiled_before_it_rings": float(np.median(v[:, 4])),
         }
     report["requests"] = {"distinct": n, "answered_right": round(float(np.mean([r["correct"] for r in rows])), 4)}
     return report
 
 
-def review() -> dict:
-    """Wrong reuses found by reviewing 10% of the hits of the loose cache, with each way of choosing them."""
-    rows = [r for r in pairs.read("documents", "test") if r["e5"] >= LOOSE]
+def review(hurried: bool = True) -> dict:
+    """Wrong reuses found by reviewing 10% of the hits of the loose cache, with each way of choosing them. His patterns look for accents,
+    which nobody types in a hurry, so it is also done without the requests typed that way."""
+    rows = [r for r in pairs.read("documents", "test") if r["e5"] >= LOOSE and (hurried or r["form"] != "hurried")]
     wrong, similar = np.array([not r["right"] for r in rows]), np.array([r["e5"] for r in rows])
     differs = np.array([his_kind(r["asked"]) != his_kind(r["stored"]) for r in rows])
     spec = json.loads(SPEC.read_text(encoding="utf-8"))["documents"]
@@ -105,22 +108,20 @@ def review() -> dict:
     found = {"at random": budget * float(wrong.mean())}
     for name, key in (("least similar", (similar,)), ("type of question", (similar, ~differs)), ("learned check", (learned,))):
         found[name] = int(wrong[np.lexsort(key)[:budget]].sum())
-    hurried = np.array([r["form"] == "hurried" for r in rows])
     return {
         "hits": len(rows),
         "wrong": int(wrong.sum()),
         "reviewed": budget,
         "found": {k: round(v, 1) for k, v in found.items()},
         "type_differs": int(differs.sum()),
-        "type_differs_and_right": int((differs & ~wrong).sum()),
-        "type_differs_and_right_hurried": int((differs & ~wrong & hurried).sum()),
+        "type_differs_and_wrong": int((differs & wrong).sum()),
     }
 
 
 def main() -> None:
     from .embed import Encoder
 
-    out = {"alarm": streams(Encoder("e5")), "review": review()}
+    out = {"alarm": streams(Encoder("e5")), "review": review(), "review without hurried": review(hurried=False)}
     (ROOT / "results" / "alarm.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))
 
